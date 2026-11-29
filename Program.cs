@@ -16,6 +16,8 @@
 
 //Intializing Global Variables=============================================
 
+using System.Linq.Expressions;
+
 int playerChances = 6;
 
 //=========================================================================
@@ -25,18 +27,11 @@ List<string> collection = new List<string> { "apple", "banana", "sheep", "rabbit
 Random random = new Random();
 int randomNumber = random.Next(0, collection.Count);
 
-//System.Console.WriteLine(randomNumber); Showing the random Number
-
-System.Console.WriteLine(collection[randomNumber]);
-
 string randomWord = collection[randomNumber];
 
-char[] randomWordCharArray = randomWord.ToCharArray();
+System.Console.WriteLine(randomWord);
 
-// foreach (var item in randomWordCharArray)
-// {
-//     System.Console.WriteLine(item);
-// }
+char[] randomWordCharArray = randomWord.ToCharArray();
 
 int wordLength = randomWord.Length;
 
@@ -46,14 +41,43 @@ System.Console.WriteLine("Your mystery Word:");
 System.Console.WriteLine(mysteryWord);
 System.Console.WriteLine($"{wordLength} letters. Zero Clues. Maximum confidence required.");
 
-var userInput = Console.ReadLine();
 
 char[] charArray = mysteryWord.ToCharArray();
 
-foreach (var item in charArray)
+bool correctlyGuessed = false;
+
+do
 {
-    System.Console.WriteLine(item);
-}
+    System.Console.WriteLine("Guess the word");
+    System.Console.WriteLine();
+    var userInput = Convert.ToChar(Console.ReadLine());
+    string wordProgress = "";
+
+    if (randomWordCharArray.Contains(userInput))
+    {
+        System.Console.WriteLine("You guessed the correct character. Let me fill it....");
+        for(int i = 0; i < charArray.Length; i++)
+        {
+            if(randomWord[i] == userInput)
+            {
+                charArray[i] = userInput;
+            }
+        }
+        wordProgress = new string(charArray);
+        System.Console.WriteLine(wordProgress);
+    }
+    else
+    {
+        System.Console.WriteLine($"Your guess was wrong: Guessed Character: {userInput}");
+        playerChances--;
+        System.Console.WriteLine($"Chances Left: {playerChances}");
+    }
+
+    if(wordProgress == randomWord)
+    {
+        correctlyGuessed = true;
+    }
+} while (correctlyGuessed == false && playerChances >= 0);
 
 
 
