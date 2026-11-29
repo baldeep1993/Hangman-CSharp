@@ -23,7 +23,7 @@ int playerChances = 6;
 List<string> collection = new List<string> { "apple", "banana", "sheep", "rabbit", "elephant" };
 
 Random random = new Random();
-int randomNumber = random.Next(0, 5);
+int randomNumber = random.Next(0, collection.Count);
 
 //System.Console.WriteLine(randomNumber); Showing the random Number
 
