@@ -48,14 +48,14 @@ bool correctlyGuessed = false;
 
 do
 {
-    System.Console.WriteLine("Guess the word");
+    System.Console.WriteLine("Guess the letter");
     System.Console.WriteLine();
     var userInput = Convert.ToChar(Console.ReadLine());
     string wordProgress = "";
 
     if (randomWordCharArray.Contains(userInput))
     {
-        System.Console.WriteLine("You guessed the correct character. Let me fill it....");
+        System.Console.WriteLine("You guessed the correct letter. Let me fill it....");
         for(int i = 0; i < charArray.Length; i++)
         {
             if(randomWord[i] == userInput)
@@ -68,16 +68,18 @@ do
     }
     else
     {
-        System.Console.WriteLine($"Your guess was wrong: Guessed Character: {userInput}");
+        System.Console.WriteLine($"Your guess was wrong: Guessed letter: {userInput}");
         playerChances--;
         System.Console.WriteLine($"Chances Left: {playerChances}");
+        HangmanImage.DisplayHangman(playerChances);
     }
 
     if(wordProgress == randomWord)
     {
+        System.Console.WriteLine($"You correctly guessed it 🙂. The word was {wordProgress}");
         correctlyGuessed = true;
     }
-} while (correctlyGuessed == false && playerChances >= 0);
+} while (correctlyGuessed == false && playerChances > 0);
 
 
 
