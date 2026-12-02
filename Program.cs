@@ -17,94 +17,133 @@
 //Intializing Global Variables=============================================
 
 using System.Linq.Expressions;
+using System.Runtime.InteropServices;
 
-int playerChances = 6;
+int playerScore = 0;
+
+bool playAgain = false;
 
 //=========================================================================
 
-List<string> collection = new List<string> { "apple", "banana", "sheep", "rabbit", "elephant" };
 
-Random random = new Random();
-int randomNumber = random.Next(0, collection.Count);
-
-string randomWord = collection[randomNumber];
-
-System.Console.WriteLine(randomWord);
-
-char[] randomWordCharArray = randomWord.ToCharArray();
-
-int wordLength = randomWord.Length;
-
-string mysteryWord = new string('_', wordLength);
-
-System.Console.WriteLine("Your mystery Word:");
-System.Console.WriteLine(mysteryWord);
-System.Console.WriteLine($"{wordLength} letters. Zero Clues. Maximum confidence required.");
-
-
-char[] charArray = mysteryWord.ToCharArray();
-
-bool correctlyGuessed = false;
 
 do
 {
-    System.Console.WriteLine("Guess the letter");
-    System.Console.WriteLine();
-    var userInput = Convert.ToChar(Console.ReadLine());
-    string wordProgress = "";
+    List<string> collection = new List<string> { "apple", "rabbit", "elephant" };
 
-    if (randomWordCharArray.Contains(userInput))
+    int wordsInCollection = collection.Count;
+    do
     {
-        System.Console.WriteLine("You guessed the correct letter. Let me fill it....");
-        for(int i = 0; i < charArray.Length; i++)
+
+        int playerChances = 6; //reset the playerChances
+
+        string randomWord = DisplayRandomWord.RandomWord(collection);
+
+        Console.WriteLine(randomWord);
+
+        System.Console.WriteLine();
+
+        int wordLength = randomWord.Length;
+
+        string mysteryWord = DisplayMysteryWord.MysteryWord(randomWord);
+
+        System.Console.WriteLine($"{wordLength} letters. Zero Clues. Maximum confidence required.");
+
+        char[] randomWordCharArray = randomWord.ToCharArray(); //converting randomWord to Char Array
+        char[] charArray = mysteryWord.ToCharArray();
+
+        bool correctlyGuessed = false;
+
+        //this do loop will check the characters that the player has guessed in the word
+
+        do
         {
-            if(randomWord[i] == userInput)
+            string wordProgress = new string(charArray);
+
+            System.Console.WriteLine($"Guess the letter: {wordProgress}");
+            System.Console.WriteLine();
+            string? userInput = Console.ReadLine();
+
+            if (userInput != null)
             {
-                charArray[i] = userInput;
+                int lengthOfUserInput = userInput.Length;
+
+                if (lengthOfUserInput == 1)
+                {
+                    char convertToChar = Convert.ToChar(userInput);
+                    if (randomWordCharArray.Contains(convertToChar))
+                    {
+                        System.Console.WriteLine("You guessed the correct letter. Let me fill it....");
+                        for (int i = 0; i < charArray.Length; i++)
+                        {
+                            if (randomWord[i] == convertToChar)
+                            {
+                                charArray[i] = convertToChar;
+                            }
+                        }
+                        wordProgress = new string(charArray);
+                        System.Console.WriteLine(wordProgress);
+                        System.Console.WriteLine();
+
+                        if (wordProgress == randomWord)
+                        {
+                            System.Console.WriteLine($"You correctly guessed it 🙂. The word was {wordProgress}");
+                            correctlyGuessed = true;
+                            playerScore++;
+                            break;
+                        }
+                    }
+                    else
+                    {
+                        System.Console.WriteLine($"Your guess was wrong: Guessed letter: {userInput}");
+                        playerChances--;
+                        System.Console.WriteLine($"Chances Left: {playerChances}");
+                        HangmanImage.DisplayHangman(playerChances);
+                    }
+                }
+                else
+                {
+                    System.Console.WriteLine("Please enter a single letter..You lost a chance..");
+                    playerChances--;
+                    HangmanImage.DisplayHangman(playerChances);
+                    System.Console.WriteLine($"Chances Left: {playerChances}");
+                }
             }
+            else
+            {
+                System.Console.WriteLine("You entered null...One chance deducated.");
+                playerChances--;
+                HangmanImage.DisplayHangman(playerChances);
+                System.Console.WriteLine($"Chances Left: {playerChances}");
+            }
+
+        } while (correctlyGuessed == false && playerChances > 0);
+
+        collection.Remove(randomWord);
+
+        if (correctlyGuessed)
+        {
+            System.Console.WriteLine($"Your score: {playerScore}");
         }
-        wordProgress = new string(charArray);
-        System.Console.WriteLine(wordProgress);
-    }
-    else
+        System.Console.WriteLine();
+        System.Console.WriteLine("====================================");
+        System.Console.WriteLine($"Words in Collection (Updated): {collection.Count}");
+
+
+    } while (collection.Count > 0);
+
+    System.Console.WriteLine("GAME ENDED..");
+    System.Console.WriteLine();
+    System.Console.WriteLine($"Player Score:{playerScore}/{wordsInCollection}");
+
+    System.Console.WriteLine("Want to PLAY AGAIN ??...Enter Y or N");
+    System.Console.WriteLine();
+    string userPlayAgainInput = Console.ReadLine().ToUpper();
+
+    if (userPlayAgainInput == "Y")
     {
-        System.Console.WriteLine($"Your guess was wrong: Guessed letter: {userInput}");
-        playerChances--;
-        System.Console.WriteLine($"Chances Left: {playerChances}");
-        HangmanImage.DisplayHangman(playerChances);
+        playAgain = true;
+        Console.Clear();
     }
+} while (playAgain == true);
 
-    if(wordProgress == randomWord)
-    {
-        System.Console.WriteLine($"You correctly guessed it 🙂. The word was {wordProgress}");
-        correctlyGuessed = true;
-    }
-} while (correctlyGuessed == false && playerChances > 0);
-
-
-
-// System.Console.WriteLine();
-
-// do
-// {
-//     System.Console.WriteLine("Guess the letter. Remember: One letter at a time.");
-//     var userInput = Console.ReadLine();
-
-//     System.Console.WriteLine($"Your first guess is Letter {userInput}");
-
-//     userInput = userInput.ToLower();
-
-//     if (randomWord.Contains(userInput))
-//     {
-//         System.Console.WriteLine("You guessed the letter");
-//         int guessedCharPositioninOriginalWord = randomWord.IndexOf(userInput);
-//         mysteryWord = mysteryWord.Insert(guessedCharPositioninOriginalWord, userInput);
-//         System.Console.WriteLine(mysteryWord);
-//     }
-//     else
-//     {
-//         System.Console.WriteLine($"The word that you guessed {userInput} doesn't match any letter in the word.");
-//         playerChances--;
-//         System.Console.WriteLine($"You now have {playerChances} chances left");
-//     }
-// } while (playerChances > 0);

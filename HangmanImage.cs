@@ -5,8 +5,8 @@ public static class HangmanImage
     {
         string[] hangmanStages =
 {
-    // Stage 0 - No incorrect guesses
-    @"
+    // Stage 0 - NO incorrect guess
+     @"
   +---+
   |   |
       |
@@ -14,7 +14,6 @@ public static class HangmanImage
       |
       |
 =========",
-
     // Stage 1 - Head
     @"
   +---+
@@ -76,7 +75,7 @@ public static class HangmanImage
 ========="
 };
 
-        System.Console.WriteLine(hangmanStages[hangmanStages.Length - integer]);
+        System.Console.WriteLine(hangmanStages[hangmanStages.Length - integer-1]);
     }
 
 }
