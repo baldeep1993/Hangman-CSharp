@@ -1,35 +1,32 @@
-﻿// System.Console.WriteLine("===================================");
-// System.Console.WriteLine();
-// System.Console.WriteLine(" WELCOME TO HANGMAN ");
-// System.Console.WriteLine();
-// System.Console.WriteLine("===================================");
-// System.Console.WriteLine();
-// System.Console.WriteLine($"A word has been choosen.\nYour brain has been summoned.\nYour survival depends on your vocabulary");
-// System.Console.WriteLine();
-// System.Console.WriteLine("You have limited attempts.");
-// System.Console.WriteLine("Unlimited confidence is NOT recommended.");
-// System.Console.WriteLine();
-// System.Console.WriteLine("GOOD LUCK. You'll probably need it.");
-// System.Console.WriteLine();
-// System.Console.WriteLine("==================Let the Game Begin==========================");
-// System.Console.WriteLine();
-
-//Intializing Global Variables=============================================
-
-using System.Linq.Expressions;
+﻿using System.Linq.Expressions;
 using System.Runtime.InteropServices;
-
-int playerScore = 0;
 
 bool playAgain = false;
 
-//=========================================================================
-
-
-
 do
 {
-    List<string> collection = new List<string> { "apple", "rabbit", "elephant" };
+    Console.Clear();
+
+    System.Console.WriteLine("===================================");
+    System.Console.WriteLine();
+    System.Console.WriteLine(" WELCOME TO HANGMAN ");
+    System.Console.WriteLine();
+    HangmanImage.DisplayHangman(0);
+    System.Console.WriteLine();
+    System.Console.WriteLine($"A word has been choosen.\nYour brain has been summoned.\nYour survival depends on your vocabulary");
+    System.Console.WriteLine();
+    System.Console.WriteLine("You have limited attempts.");
+    System.Console.WriteLine("Unlimited confidence is NOT recommended.");
+    System.Console.WriteLine();
+    System.Console.WriteLine("GOOD LUCK. You'll probably need it.");
+    System.Console.WriteLine();
+    System.Console.WriteLine("==================Let the Game Begin==========================");
+    System.Console.WriteLine();
+
+    List<string> collection = new List<string> { "apple", "rabbit" };
+
+    int playerScore = 0;
+    playAgain = false;
 
     int wordsInCollection = collection.Count;
     do
@@ -39,9 +36,8 @@ do
 
         string randomWord = DisplayRandomWord.RandomWord(collection);
 
-        Console.WriteLine(randomWord);
-
-        System.Console.WriteLine();
+        //Console.WriteLine(randomWord);
+System.Console.WriteLine();
 
         int wordLength = randomWord.Length;
 
@@ -143,7 +139,6 @@ do
     if (userPlayAgainInput == "Y")
     {
         playAgain = true;
-        Console.Clear();
     }
 } while (playAgain == true);
 
