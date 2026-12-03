@@ -58,7 +58,7 @@ System.Console.WriteLine();
 
             System.Console.WriteLine($"Guess the letter: {wordProgress}");
             System.Console.WriteLine();
-            string? userInput = Console.ReadLine();
+            string? userInput = Console.ReadLine().ToLower();
 
             if (userInput != null)
             {
